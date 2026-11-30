@@ -251,9 +251,9 @@
         <div>
           <div class="brand-title-row">
             <h1 class="brand-title">OptixAI</h1>
-            <span class="badge-dl">Deep Learning v2.1</span>
+            <span class="badge-dl">Deep Learning v2.2</span>
           </div>
-          <p class="brand-sub">광학 역반사 · IR 비가시광선 · BLE 융합 초소형 카메라 &amp; AI 안경 탐지기</p>
+          <p class="brand-sub">광학 역반사 · 렌즈 구경 · IR · BLE 융합 초소형 카메라 &amp; AI 안경 탐지기</p>
         </div>
       </div>
 
@@ -317,8 +317,8 @@
         <div class="sens-bar">
           <span style="color:#94a3b8; flex-shrink:0;">광학 탐지 민감도</span>
           <div class="sens-range-wrap">
-            <input id="sensitivitySlider" type="range" min="15" max="95" value="62" />
-            <span id="sensitivityVal" class="mono c-cyan" style="width:36px; text-align:right; flex-shrink:0;">62%</span>
+            <input id="sensitivitySlider" type="range" min="15" max="95" value="68" />
+            <span id="sensitivityVal" class="mono c-cyan" style="width:36px; text-align:right; flex-shrink:0;">68%</span>
           </div>
         </div>
 
@@ -403,11 +403,11 @@
         </div>
 
         <div class="feat-grid">
-          <div class="feat-item"><span class="muted-xs">역반사 휘도</span><span id="featLum" class="mono">0.00</span></div>
+          <div class="feat-item"><span class="muted-xs">역반사·렌즈광</span><span id="featLum" class="mono">0.00</span></div>
           <div class="feat-item"><span class="muted-xs">650nm 적색도</span><span id="featRed" class="mono">0.00</span></div>
           <div class="feat-item"><span class="muted-xs">IR 보라 발광</span><span id="featIR" class="mono">0.00</span></div>
           <div class="feat-item"><span class="muted-xs">렌즈 원형도</span><span id="featCirc" class="mono">0.00</span></div>
-          <div class="feat-item"><span class="muted-xs">배경 명암비</span><span id="featContrast" class="mono">0.00</span></div>
+          <div class="feat-item"><span class="muted-xs">국소 명암비</span><span id="featContrast" class="mono">0.00</span></div>
           <div class="feat-item"><span class="muted-xs">집중 면적</span><span id="featArea" class="mono">0.00</span></div>
           <div class="feat-item"><span class="muted-xs">쌍대칭·테 엣지</span><span id="featSym" class="mono">0.00</span></div>
           <div class="feat-item"><span class="muted-xs">BLE 안경 신호</span><span id="featBLE" class="mono c-cyan">0.00</span></div>
@@ -420,11 +420,11 @@
       <div class="card" style="display:flex; flex-direction:column; gap:12px;">
         <div class="toolbar">
           <h2 class="sec-title">딥러닝 피드백 &amp; 정확도 강화</h2>
-          <span id="datasetCountBadge" class="badge-dl mono">학습 샘플: 120개</span>
+          <span id="datasetCountBadge" class="badge-dl mono">학습 샘플: 140개</span>
         </div>
 
         <p class="muted-xs">
-          현재 탐지 결과에 정답 라벨을 지정해 학습 데이터에 추가한 뒤, 브라우저 내 신경망(8→16→12→3)을 직접 재학습시켜 오탐을 줄일 수 있습니다.
+          현재 화면에 정답 라벨을 지정해 학습 데이터에 추가한 뒤 재학습하면, 사용자 피드백 샘플에 가중치(×3)와 높은 학습률(LR 0.04)이 적용되어 즉시 반영됩니다.
         </p>
 
         <div class="label-grid">
@@ -435,7 +435,7 @@
 
         <div style="display:flex; gap:8px;">
           <button id="btnTrainModel" type="button" class="btn btn-primary" style="flex:1;">
-            <span id="trainBtnText">딥러닝 모델 재학습 (30 Epochs)</span>
+            <span id="trainBtnText">딥러닝 모델 재학습 (40 Epochs · LR↑)</span>
           </button>
           <button id="btnResetModel" type="button" class="btn">초기화</button>
         </div>
@@ -504,10 +504,10 @@
         <button id="btnCloseGuide" type="button" class="btn" style="padding:4px 10px;">닫기</button>
       </div>
       <div class="muted-xs" style="display:flex; flex-direction:column; gap:8px; color:#cbd5e1;">
-        <p><strong class="c-cyan">1. 광학 역반사 탐지:</strong> 실내 불을 끄고 <strong>실시간 카메라 → 플래시 ON</strong> 상태로 의심 구멍·안경테를 비추세요. <strong>650nm 적색 필터</strong>를 켜면 렌즈 반사점이 시각적으로 더 잘 구분됩니다.</p>
+        <p><strong class="c-cyan">1. 광학 역반사 &amp; 렌즈 구경 탐지:</strong> 실내 불을 끄고 <strong>플래시 ON</strong>으로 비추거나, 의심되는 카메라 렌즈를 화면 가까이 비추면 국소 명암비(반사점·어두운 원형 렌즈 구경)를 우선 추적합니다.</p>
         <p><strong class="c-cyan">2. IR 비가시광선 탐지:</strong> <strong>IR 적외선 강조</strong> 모드로 야간 투시 카메라의 보라/적색 LED 발광 패턴을 포착합니다.</p>
         <p><strong class="c-cyan">3. 폰→PC 원격 전송:</strong> 같은 <code>https://</code> 주소에서 PC는 수신, 휴대폰은 송신 탭을 열어 4자리 코드로 실시간 영상을 전송할 수 있습니다.</p>
-        <p><strong class="c-cyan">4. 맞춤형 딥러닝 재학습:</strong> 거울·유리창 등 오탐이 발생하면 <strong>정상/단순반사</strong>로 라벨링하고 <strong>딥러닝 모델 재학습</strong>을 눌러 정확도를 높이세요.</p>
+        <p><strong class="c-cyan">4. 맞춤형 딥러닝 재학습:</strong> 실제 환경에서 오탐/미탐이 발생하면 정답 버튼을 눌러 샘플을 추가하고 <strong>딥러닝 모델 재학습</strong>을 누르면 즉시 반영됩니다.</p>
       </div>
       <div style="display:flex; justify-content:flex-end;">
         <button id="btnConfirmGuide" type="button" class="btn btn-primary">확인</button>
@@ -519,14 +519,14 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY_DATA = 'optixai_training_samples_v21';
-      const STORAGE_KEY_LOGS = 'optixai_detection_logs_v21';
+      const STORAGE_KEY_DATA = 'optixai_training_samples_v22';
+      const STORAGE_KEY_LOGS = 'optixai_detection_logs_v22';
 
       const state = {
         sourceMode: 'sim', // 'sim' | 'live' | 'image' | 'remote' | 'remote_sender'
         simScenario: 'pinhole',
         filterMode: 'fusion',
-        sensitivity: 62,
+        sensitivity: 68,
         facingMode: 'environment',
         torchOn: false,
         stream: null,
@@ -572,21 +572,21 @@
       function generateBaselineDataset() {
         const samples = [];
         const rand = (min, max) => min + Math.random() * (max - min);
-        // Class 0: Normal / diffuse glare (larger area, lower contrast/circularity)
-        for (let i = 0; i < 40; i++) {
-          samples.push({ x: [rand(0.40, 0.95), rand(0.00, 0.22), rand(0.00, 0.18), rand(0.10, 0.50), rand(0.10, 0.45), rand(0.42, 0.95), rand(0.05, 0.30), rand(0.00, 0.15)], y: 0 });
+        // Class 0: Normal / diffuse glare (large area, low local contrast, lower circularity)
+        for (let i = 0; i < 45; i++) {
+          samples.push({ x: [rand(0.30, 0.95), rand(0.00, 0.22), rand(0.00, 0.18), rand(0.08, 0.42), rand(0.05, 0.34), rand(0.38, 0.95), rand(0.05, 0.32), rand(0.00, 0.15)], y: 0 });
         }
-        // Class 1: Pinhole / micro camera (high contrast, tight concentrated area, high circularity, strong red/IR or sharp white specular)
-        for (let i = 0; i < 28; i++) {
-          samples.push({ x: [rand(0.70, 1.00), rand(0.50, 0.95), rand(0.32, 0.95), rand(0.68, 0.98), rand(0.65, 0.98), rand(0.05, 0.30), rand(0.20, 0.65), rand(0.00, 0.20)], y: 1 });
+        // Class 1A: Pinhole / IR / Red reflection (high contrast, tight area, high circularity, red/IR)
+        for (let i = 0; i < 25; i++) {
+          samples.push({ x: [rand(0.60, 1.00), rand(0.42, 0.95), rand(0.28, 0.95), rand(0.58, 0.98), rand(0.50, 0.98), rand(0.04, 0.30), rand(0.15, 0.65), rand(0.00, 0.20)], y: 1 });
         }
-        // Also include white-flash specular pinhole samples (high circularity + high contrast + tiny area)
-        for (let i = 0; i < 12; i++) {
-          samples.push({ x: [rand(0.82, 1.00), rand(0.02, 0.22), rand(0.02, 0.18), rand(0.75, 0.98), rand(0.75, 0.98), rand(0.04, 0.22), rand(0.20, 0.55), rand(0.00, 0.15)], y: 1 });
+        // Class 1B: Real camera white specular glint OR dark circular lens aperture (high local contrast + circularity + compact ROI)
+        for (let i = 0; i < 30; i++) {
+          samples.push({ x: [rand(0.45, 1.00), rand(0.00, 0.25), rand(0.00, 0.20), rand(0.55, 0.98), rand(0.45, 0.98), rand(0.03, 0.28), rand(0.15, 0.60), rand(0.00, 0.15)], y: 1 });
         }
         // Class 2: AI smart glasses (symmetric frame/edges + lens reflection + optional BLE)
         for (let i = 0; i < 40; i++) {
-          samples.push({ x: [rand(0.55, 0.92), rand(0.25, 0.85), rand(0.08, 0.40), rand(0.58, 0.90), rand(0.50, 0.85), rand(0.10, 0.36), rand(0.66, 0.98), rand(0.35, 1.00)], y: 2 });
+          samples.push({ x: [rand(0.48, 0.92), rand(0.18, 0.85), rand(0.06, 0.40), rand(0.52, 0.90), rand(0.42, 0.85), rand(0.08, 0.34), rand(0.66, 0.98), rand(0.35, 1.00)], y: 2 });
         }
         return samples;
       }
@@ -629,7 +629,7 @@
         return { h1, h2, probs: softmax(logits) };
       }
 
-      function trainFallbackEpoch(net, samples, lr = 0.05) {
+      function trainFallbackEpoch(net, samples, lr = 0.10) {
         let lossSum = 0;
         let correct = 0;
         const shuffled = [...samples].sort(() => Math.random() - 0.5);
@@ -671,10 +671,10 @@
       function buildTfModel() {
         const model = tf.sequential();
         model.add(tf.layers.dense({ inputShape: [8], units: 16, activation: 'relu' }));
-        model.add(tf.layers.dropout({ rate: 0.1 }));
+        model.add(tf.layers.dropout({ rate: 0.08 }));
         model.add(tf.layers.dense({ units: 12, activation: 'relu' }));
         model.add(tf.layers.dense({ units: 3, activation: 'softmax' }));
-        model.compile({ optimizer: tf.train.adam(0.015), loss: 'categoricalCrossentropy', metrics: ['accuracy'] });
+        model.compile({ optimizer: tf.train.adam(0.04), loss: 'categoricalCrossentropy', metrics: ['accuracy'] });
         return model;
       }
 
@@ -709,7 +709,7 @@
         state.fallbackWeights = createFallbackNet();
         const badge = $('tfStatusBadge');
         if (badge) badge.innerHTML = '<span class="dot dot-cyan"></span> 온디바이스 신경망 가동';
-        await runTraining(24, true);
+        await runTraining(28, true);
 
         if (typeof window.tf !== 'undefined') {
           try {
@@ -718,7 +718,7 @@
             if (state.tfModel) state.tfModel.dispose();
             state.tfModel = buildTfModel();
             if (badge) badge.innerHTML = '<span class="dot dot-emerald"></span> TensorFlow.js 준비됨';
-            await runTraining(24, true);
+            await runTraining(28, true);
           } catch (err) {
             state.usingTf = false;
           }
@@ -730,7 +730,7 @@
         if ($('btnResetModel')) $('btnResetModel').disabled = disabled;
       }
 
-      async function runTraining(epochs = 30, silent = false) {
+      async function runTraining(epochs = 40, silent = false) {
         if (state.isTraining) return;
         state.isTraining = true;
         setTrainingButtonsDisabled(true);
@@ -761,7 +761,7 @@
             ys.dispose();
           } else {
             for (let e = 0; e < epochs; e++) {
-              const { loss, acc } = trainFallbackEpoch(state.fallbackWeights, samples, 0.05);
+              const { loss, acc } = trainFallbackEpoch(state.fallbackWeights, samples, 0.10);
               state.totalEpochsTrained += 1;
               const lossVal = Number(loss.toFixed(4));
               const accVal = Number((acc * 100).toFixed(1));
@@ -778,7 +778,7 @@
         } finally {
           state.isTraining = false;
           setTrainingButtonsDisabled(false);
-          if ($('trainBtnText')) $('trainBtnText').textContent = '딥러닝 모델 재학습 (30 Epochs)';
+          if ($('trainBtnText')) $('trainBtnText').textContent = '딥러닝 모델 재학습 (40 Epochs · LR↑)';
         }
       }
 
@@ -902,59 +902,98 @@
         }
       }
 
-      // Extract features strictly from RAW pixels BEFORE applying any visual display filter
+      // Extract features from RAW pixels BEFORE applying visual display filter.
+      // Uses local center-surround contrast so both bright pinpoints AND dark circular camera apertures lock on,
+      // rather than being hijacked by bright room lights or windows.
       function extractOpticalFeatures(ctx, w, h) {
         const imgData = ctx.getImageData(0, 0, w, h);
         const data = imgData.data;
 
-        // Higher sensitivity = lower detection threshold & stronger boost for subtle specular points
         const sensNorm = state.sensitivity / 100; // 0.15 .. 0.95
-        const hotLumThresh = 0.80 - sensNorm * 0.38; // 0.743 (low sens) -> 0.439 (high sens)
-        const areaThresh = 190 - sensNorm * 40;
-        const sensGain = 0.85 + sensNorm * 0.35; // 0.90 .. 1.18
+        const sensGain = 0.85 + sensNorm * 0.45;  // 0.91 .. 1.28
 
-        let maxScore = -1, peakX = Math.floor(w / 2), peakY = Math.floor(h / 2), brightCount = 0;
+        const lumAt = (px, py) => {
+          const x = Math.min(w - 1, Math.max(0, px));
+          const y = Math.min(h - 1, Math.max(0, py));
+          const idx = (y * w + x) * 4;
+          return (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+        };
 
-        for (let y = 16; y < h - 16; y += 4) {
-          for (let x = 16; x < w - 16; x += 4) {
+        let maxScore = -1, peakX = Math.floor(w / 2), peakY = Math.floor(h / 2), isDarkAperture = false;
+
+        for (let y = 24; y < h - 24; y += 6) {
+          for (let x = 24; x < w - 24; x += 6) {
             const idx = (y * w + x) * 4;
             const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-            const redBoost = Math.max(0, r - (g + b) * 0.5);
-            const irBoost = Math.max(0, (r + b) * 0.5 - g);
-            const score = (lum + redBoost * 0.75 + irBoost * 0.85) * sensGain;
-            if (lum > areaThresh || redBoost > 65 || irBoost > 65) brightCount++;
-            if (score > maxScore) { maxScore = score; peakX = x; peakY = y; }
+            const cLum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            const redBoost = Math.max(0, (r - (g + b) * 0.5) / 255);
+            const irBoost = Math.max(0, ((r + b) * 0.5 - g) / 255);
+
+            // 4-point ring at radius 14px to measure local contrast (rejects flat bright walls/lights)
+            const ringLum = (lumAt(x - 14, y) + lumAt(x + 14, y) + lumAt(x, y - 14) + lumAt(x, y + 14)) * 0.25;
+            const brightSpike = Math.max(0, cLum - ringLum);
+            const darkPit = (cLum < 0.22 && ringLum > cLum + 0.16) ? (ringLum - cLum) * 0.95 : 0;
+
+            const score = (brightSpike * 1.5 + darkPit + redBoost * 1.1 + irBoost * 1.2) * sensGain;
+            if (score > maxScore) {
+              maxScore = score;
+              peakX = x;
+              peakY = y;
+              isDarkAperture = darkPit > brightSpike * 1.2 && redBoost < 0.2 && irBoost < 0.2;
+            }
           }
         }
 
-        let roiLum = 0, roiRed = 0, roiIR = 0, roiCount = 0, bgLum = 0, bgCount = 0, hotPixels = 0;
-        for (let dy = -20; dy <= 20; dy += 2) {
-          for (let dx = -20; dx <= 20; dx += 2) {
+        // Fine-tune peak in a 10px window around coarse peak
+        let fineBest = -1, fX = peakX, fY = peakY;
+        for (let dy = -6; dy <= 6; dy += 2) {
+          for (let dx = -6; dx <= 6; dx += 2) {
             const px = Math.min(w - 1, Math.max(0, peakX + dx));
             const py = Math.min(h - 1, Math.max(0, peakY + dy));
             const idx = (py * w + px) * 4;
             const r = data[idx], g = data[idx + 1], b = data[idx + 2];
             const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-            if (Math.hypot(dx, dy) <= 10) {
+            const val = isDarkAperture ? (1 - lum) : (lum + Math.max(0, (r - (g + b) * 0.5) / 255));
+            if (val > fineBest) { fineBest = val; fX = px; fY = py; }
+          }
+        }
+        peakX = fX; peakY = fY;
+
+        // Analyze local ROI (r <= 10) vs surrounding ring (10 < r <= 24)
+        let roiLum = 0, roiRed = 0, roiIR = 0, roiCount = 0, bgLum = 0, bgCount = 0;
+        let roiActivePixels = 0, localBrightArea = 0;
+        const activeThresh = isDarkAperture ? 0.25 : (0.76 - sensNorm * 0.36);
+
+        for (let dy = -24; dy <= 24; dy += 2) {
+          for (let dx = -24; dx <= 24; dx += 2) {
+            const px = Math.min(w - 1, Math.max(0, peakX + dx));
+            const py = Math.min(h - 1, Math.max(0, peakY + dy));
+            const idx = (py * w + px) * 4;
+            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist <= 10) {
               roiLum += lum;
               roiRed += Math.max(0, (r - (g + b) * 0.5) / 255);
               roiIR += Math.max(0, ((r + b) * 0.5 - g) / 255);
-              if (lum > hotLumThresh) hotPixels++;
+              if (isDarkAperture ? (lum < activeThresh) : (lum > activeThresh)) roiActivePixels++;
               roiCount++;
-            } else { bgLum += lum; bgCount++; }
+            } else {
+              bgLum += lum;
+              bgCount++;
+              if (!isDarkAperture && lum > activeThresh) localBrightArea++;
+            }
           }
         }
 
-        // Compute horizontal bilateral symmetry around frame center (helpful for eyeglass frames)
+        // Compute horizontal bilateral symmetry around frame center
         let symDiffSum = 0, symSamples = 0;
         const yMin = Math.max(16, peakY - 40), yMax = Math.min(h - 16, peakY + 40);
         for (let y = yMin; y <= yMax; y += 8) {
           for (let x = 80; x < w / 2; x += 12) {
-            const idxL = (y * w + x) * 4;
-            const idxR = (y * w + (w - 1 - x)) * 4;
-            const lumL = (0.299 * data[idxL] + 0.587 * data[idxL + 1] + 0.114 * data[idxL + 2]) / 255;
-            const lumR = (0.299 * data[idxR] + 0.587 * data[idxR + 1] + 0.114 * data[idxR + 2]) / 255;
+            const lumL = lumAt(x, y);
+            const lumR = lumAt(w - 1 - x, y);
             symDiffSum += Math.abs(lumL - lumR);
             symSamples++;
           }
@@ -979,19 +1018,27 @@
           ctx.putImageData(imgData, 0, 0);
         }
 
-        const avgRoiLum = Math.min(1, (roiLum / (roiCount || 1)) * sensGain);
+        const avgRoiLum = roiLum / (roiCount || 1);
         const avgBgLum = bgLum / (bgCount || 1);
+        const effectiveSignalLum = isDarkAperture
+          ? Math.min(1, Math.max(0, (avgBgLum - avgRoiLum) * 1.8 * sensGain))
+          : Math.min(1, avgRoiLum * sensGain);
+
         const avgRed = Math.min(1, (roiRed / (roiCount || 1)) * 2.2 * sensGain);
         const avgIR = Math.min(1, (roiIR / (roiCount || 1)) * 2.4 * sensGain);
-        const contrastRatio = Math.min(1, Math.max(0, (avgRoiLum - avgBgLum) * 1.45));
-        const areaNorm = Math.min(1, brightCount / 450);
-        const circularity = Math.min(1, Math.max(0.1, (hotPixels / (roiCount || 1)) * (1 - areaNorm * 0.35)));
+        const contrastRatio = Math.min(1, Math.max(0, Math.abs(avgRoiLum - avgBgLum) * 1.85 * sensGain));
+
+        // Area is measured locally in the ring around the peak so bright room backgrounds don't dilute small lenses
+        const ringSpread = localBrightArea / (bgCount || 1);
+        const areaNorm = isDarkAperture ? 0.14 : Math.min(1, Math.max(0.06, ringSpread * 1.15));
+        const circularity = Math.min(1, Math.max(0.1, (roiActivePixels / (roiCount || 1)) * (1 - areaNorm * 0.35)));
+
         const symScore = (state.sourceMode === 'sim' && state.simScenario === 'glasses') ? 0.88 : computedSym;
         const effectiveBle = (state.sourceMode === 'sim' && state.simScenario === 'glasses') ? Math.max(state.bleScore, 0.78) : state.bleScore;
 
         return {
           features: [
-            Number(avgRoiLum.toFixed(3)), Number(avgRed.toFixed(3)), Number(avgIR.toFixed(3)),
+            Number(effectiveSignalLum.toFixed(3)), Number(avgRed.toFixed(3)), Number(avgIR.toFixed(3)),
             Number(circularity.toFixed(3)), Number(contrastRatio.toFixed(3)), Number(areaNorm.toFixed(3)),
             Number(symScore.toFixed(3)), Number(effectiveBle.toFixed(3))
           ],
@@ -1050,7 +1097,6 @@
         const w = canvas.width, h = canvas.height;
         state.frameTick++;
 
-        // Pause heavy inference loop for static uploaded images unless dirty
         if (state.sourceMode === 'image') {
           if (state.uploadedImage && state.imageNeedsRender) {
             state.imageNeedsRender = false;
@@ -1068,7 +1114,6 @@
           return;
         }
 
-        // On phone sender mode, draw lightweight preview without burning CPU on AI inference
         if (state.sourceMode === 'remote_sender' && state.stream) {
           const video = $('cameraVideo');
           if (video.readyState >= 2) ctx.drawImage(video, 0, 0, w, h);
@@ -1543,15 +1588,17 @@
         });
 
         const addLabelSample = (clsIdx, labelName) => {
-          state.trainingSamples.push({ x: [...state.lastFeatures], y: clsIdx });
+          const feat = [...state.lastFeatures];
+          // Weight user feedback 3x so real-world samples adapt quickly on retrain
+          state.trainingSamples.push({ x: feat, y: clsIdx }, { x: [...feat], y: clsIdx }, { x: [...feat], y: clsIdx });
           saveStateToStorage(); updateDatasetBadge();
-          showToast(`"${labelName}" 샘플 추가됨. 재학습을 눌러 반영하세요.`, 'info');
+          showToast(`"${labelName}" 샘플 추가됨(×3 가중치). 재학습을 눌러 반영하세요.`, 'info');
         };
         $('btnLabelSafe').addEventListener('click', () => addLabelSample(0, '정상/단순반사'));
         $('btnLabelMicro').addEventListener('click', () => addLabelSample(1, '초소형 카메라'));
         $('btnLabelGlasses').addEventListener('click', () => addLabelSample(2, 'AI 스마트안경'));
 
-        $('btnTrainModel').addEventListener('click', () => runTraining(30, false));
+        $('btnTrainModel').addEventListener('click', () => runTraining(40, false));
         $('btnResetModel').addEventListener('click', async () => {
           if (state.isTraining) {
             showToast('현재 학습이 진행 중입니다. 완료 후 초기화해 주세요.', 'warn');
@@ -1565,7 +1612,7 @@
           } else {
             state.fallbackWeights = createFallbackNet();
           }
-          saveStateToStorage(); updateDatasetBadge(); await runTraining(24, true);
+          saveStateToStorage(); updateDatasetBadge(); await runTraining(28, true);
           showToast('AI 모델과 학습 데이터가 초기화되었습니다.', 'info');
         });
 
